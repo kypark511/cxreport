@@ -510,6 +510,7 @@ const REPORTS = {
     { id:'2026-11-w1', week:'W1', title:'11월 1주차 주간보고', date:'2026-11-04', period:'10.24(토) ~ 10.30(금)' }
   ],
   '2026-12': [
+    { id:'2026-12-w3', week:'W3', title:'12월 3주차 주간보고', date:'2026-12-16', period:'12.05(토) ~ 12.11(금)' },
     { id:'2026-12-w2', week:'W2', title:'12월 2주차 주간보고', date:'2026-12-09', period:'11.28(토) ~ 12.04(금)' },
     { id:'2026-12-w1', week:'W1', title:'12월 1주차 주간보고', date:'2026-12-02', period:'11.21(토) ~ 11.27(금)' }
   ]
@@ -519,6 +520,523 @@ const MONTH_LABEL = { '2026-08':'8월', '2026-09':'9월', '2026-10':'10월', '20
 
 /* ---- 리포트 본문 (id별) ---- */
 const REPORT_HTML = {};
+REPORT_HTML['2026-12-w3'] = `
+<style>@media (max-width:600px){.wrap:has(.panel.on .w3-mfix){min-width:0}}</style><i class="w3-mfix" hidden></i>
+<div class="rep-head">
+  <div class="kicker">CX팀 Weekly Report</div>
+  <h1>2026년 12월 W3</h1>
+  <div class="period">Data 기준 · 12.05(토) — 12.11(금)</div>
+  <div class="chips">
+    <span class="rhchip">Summary</span>
+    <span class="rhchip">Operation</span>
+    <span class="rhchip">Issues</span>
+    <span class="rhchip">Escalation</span>
+    <span class="rhchip">VOC</span>
+    <span class="rhchip">Action Items</span>
+    <span class="rhchip">Agenda</span>
+  </div>
+</div>
+
+<!-- 01 EXECUTIVE SUMMARY -->
+<div class="sec" id="s01">
+  <div class="sec-h teal"><div class="sec-no">01</div><div class="sec-t">EXECUTIVE SUMMARY</div></div>
+  <div class="card">
+    <div class="pill-h"><span class="dot"></span>📌 이번 주 핵심 요약</div>
+    <div class="sum-list">
+      <div class="sum-item"><div class="sum-num">1</div><div class="sum-body">
+        <div class="sum-lead">전체 CS 증가 속 목표 지표 4개 달성, ALF 해결률은 회수 재신청 증가로 3주 연속 소폭 미달</div>
+        <ul>
+          <li>전체 CS는 <b>1,722건</b>으로 전주 대비 172건(+11%) 증가했으며, 반품·교환 상담과 셀올로지 HK 문의가 주요 증가 요인임.</li>
+          <li>목표 5개 중 4개(ALF 처리 비율, CSAT, CES, FRT) 달성.</li>
+          <li>ALF 해결률은 채널톡 자체 오류 해소로 전주 대비 상승(<b>89.12%</b>)했으나, 회수 재신청이 2배 이상 늘며 목표(90%)에는 소폭 미달함.
+            <br>👉 회수 재신청은 로젠택배 반송장 구조 문제(3번)와 직결되어 있어, 로젠 단일 수거가 정착되면 회복될 전망임 (차주 예상 89.6%).</li>
+        </ul>
+      </div></div>
+      <div class="sum-item"><div class="sum-num">2</div><div class="sum-body">
+        <div class="sum-lead">고객 지표는 목표 달성했으나 하락, 회수·환불 지연이 공통 원인</div>
+        <ul>
+          <li>전 브랜드 CSAT(<b>4.14점</b>)·슬룸 CES(<b>3.67점</b>) 모두 목표는 달성했으나 전주 대비 하락함.</li>
+          <li>두 지표 모두 저점(1~2점)의 가장 큰 사유가 회수·환불 지연으로, ALF 해결률 미달과 같은 원인임.
+            <br>👉 로젠 회수 문제 해결이 고객 지표와 ALF 지표를 함께 회복시키는 핵심 과제임.</li>
+        </ul>
+      </div></div>
+      <div class="sum-item"><div class="sum-num">3</div><div class="sum-body">
+        <div class="sum-lead">주요 운영 리스크 — 로젠택배 회수 반송장 미연동 (12/16 4자 미팅 논의)</div>
+        <ul>
+          <li>원인은 로젠 시스템 구조(원송장 1건에 반송장 1건만 연결, 자동 취소 없음)로, 구조 변경은 로젠 내부 장기 안건이라 당장 해결은 어려움.</li>
+          <li>미회수 건 반송장 취소 후 재지시, 반품 입고·미회수 리스트 정기 공유 등 임시 조치를 논의했으며, 로젠 측 가능 여부를 확인 중임.
+            <br>👉 상담 연결 증가와 함께 로젠 측 소통·전산 확인·재회수 접수 등 건별 처리에 운영 리소스가 많이 할애되고 있으며, 근본 해결 전까지 이 부담이 이어질 것으로 예상됨.</li>
+        </ul>
+      </div></div>
+      <div class="sum-item"><div class="sum-num">4</div><div class="sum-body">
+        <div class="sum-lead">셀올로지 HK 문의 46% 증가, B그룹 처리 부담 확대</div>
+        <ul>
+          <li>배송 일정·배송비 오표기·기기 불량 등 상담사 확인이 필요한 문의 위주로 늘어, ALF 처리 비율은 오히려 낮아짐(29.11% → 22.39%).
+            <br>👉 홍콩 문의 증가가 그대로 B그룹(2인)의 처리 부담으로 이어지는 구조이며, 국내 기본 운영은 A그룹이 안정적으로 받쳐 홍콩 대응 여력을 확보하고 있음.</li>
+          <li>배송비 오표기는 그로스1팀에 정정 확인 요청 완료.</li>
+        </ul>
+      </div></div>
+      <div class="sum-item"><div class="sum-num">5</div><div class="sum-body">
+        <div class="sum-lead">[컨펌 요청] 슬룸 벽지 이염 보상 건, 지원금 범위·지원 시점 결정 필요</div>
+        <ul>
+          <li>슬룸 목마사지베개V2 벽지 이염 보상 건 : 9/15 인입 후 약 3개월 만에 견적서(30만 원, 시세 범위 내)를 받았으나, 고객의 시공은 4월 퇴거 시점 예정임.
+            <br>👉 기존 기준(시공 후 영수증 기준 지급)이면 최대 4개월 미결 관리가 필요해, 지원금 범위와 지원 시점 컨펌 요청 (03 Issues #1).</li>
+        </ul>
+      </div></div>
+      <div class="sum-item"><div class="sum-num">6</div><div class="sum-body">
+        <div class="sum-lead">팀 운영 : 제품 정보·CS 문안 정비, 신규 인력 안착·파트장 내정으로 1분기 운영 체계 준비</div>
+        <ul>
+          <li>전 브랜드 SKU 응대 가이드를 웹페이지로 이전하여, 제품 정보를 한 곳에서 검색·확인할 수 있는 지식관리 체계를 구축함 (최종 점검 후 팀 내·타 부서 배포 예정).</li>
+          <li>빌바·얼라인랩 등 제품 설명서 내 2024년 기준 문안(CS 창구·운영시간·택배사 등)이 남아 있어, 교환·반품·A/S·고객센터 고정 문안을 현 기준으로 재정리, 협업 부서에 공유할 예정 (12/23).</li>
+          <li>소현진 수습 10주차 1on1(12/18) : 외부채널 처리량이 3주 사이 약 1.7배로 늘었음에도 안정적으로 처리 중이며, 11월 QA도 기준을 통과해 수습 통과가 예상됨.</li>
+          <li>박혜정 파트장 내정 팀 공유 완료, 커피챗·1on1을 거쳐 27년 1분기 R&amp;R 재정비 예정.</li>
+        </ul>
+      </div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 02 OPERATION -->
+<div class="sec" id="s02">
+  <div class="sec-h"><div class="sec-no">02</div><div class="sec-t">CX팀 Weekly 운영 (Operation) 지표</div><div class="sec-note">* 운영 실적 기준 12.5 (토) — 12.11 (금) / 채널톡 KPI 기준 12.4 (금) 17:00 — 12.11 (금) 17:00 (KST)</div></div>
+  <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start">
+    <div style="flex:1.9 1 480px;min-width:0">
+      <div class="tbl-cap" style="margin-top:0">[전체] 전 브랜드 운영 지표</div>
+      <div class="tbl-wrap">
+        <table class="t" style="min-width:0">
+          <thead><tr><th style="padding:8px 6px">기준 브랜드</th><th style="padding:8px 6px">지표명</th><th style="padding:8px 6px">수치</th><th style="padding:8px 6px">전주 대비</th><th style="padding:8px 6px">목표치</th><th style="padding:8px 6px">상태</th><th style="padding:8px 6px">비고·코멘트</th></tr></thead>
+          <tbody>
+            <tr><td class="brand" style="padding:7px 6px;white-space:nowrap">전 브랜드</td><td class="l" style="padding:7px 6px;white-space:nowrap;line-height:1.35">전체 총 CS건수</td><td style="padding:7px 6px;white-space:nowrap"><b>1,722</b></td><td style="color:#c0392b;font-weight:700;padding:7px 6px;white-space:nowrap">▲ 172</td><td style="padding:7px 6px;white-space:nowrap">-</td><td style="padding:7px 6px;white-space:nowrap">-</td><td class="note" style="padding:7px 6px;min-width:120px">① I/B (유선 I/B+채팅 I/B+콜백) + ② OB (일반OB+리뷰OB) + ③ 메일·게시판 + ④ 슬룸 100%환불이벤트 신청 건 + ⑤ 셀올로지 홍콩 CS (※ ALF 단독 해결 건 미포함)</td></tr>
+            <tr><td class="brand" style="padding:7px 6px;white-space:nowrap">전 브랜드</td><td class="l" style="padding:7px 6px;white-space:nowrap;line-height:1.35">평균 CPD</td><td style="padding:7px 6px;white-space:nowrap"><b>59.6</b></td><td style="color:#2563eb;font-weight:700;padding:7px 6px;white-space:nowrap">▼ 2.7</td><td style="padding:7px 6px;white-space:nowrap">-</td><td style="padding:7px 6px;white-space:nowrap">-</td><td class="note" style="padding:7px 6px;min-width:120px">* 실제 담당자별 처리 현황과 별도로 1인 당 처리 건수</td></tr>
+            <tr><td class="brand" style="padding:7px 6px;white-space:nowrap">슬룸</td><td class="l" style="padding:7px 6px;white-space:nowrap;line-height:1.35">ALF 단독 해결 상담 수</td><td style="padding:7px 6px;white-space:nowrap"><b>1,303</b></td><td style="color:#2563eb;font-weight:700;padding:7px 6px;white-space:nowrap">▲ 44</td><td style="padding:7px 6px;white-space:nowrap">-</td><td style="padding:7px 6px;white-space:nowrap">-</td><td class="note" style="padding:7px 6px;min-width:120px"></td></tr>
+            <tr><td class="brand" style="padding:7px 6px;white-space:nowrap">슬룸</td><td class="l" style="padding:7px 6px;white-space:nowrap;line-height:1.35">ALF 해결률</td><td style="padding:7px 6px;white-space:nowrap"><b>89.12%</b></td><td style="color:#2563eb;font-weight:700;padding:7px 6px;white-space:nowrap">▲ 0.64%p</td><td style="padding:7px 6px;white-space:nowrap">90%</td><td style="padding:7px 6px;white-space:nowrap"><span class="badge b-no">미달성</span></td><td class="note" style="padding:7px 6px;min-width:120px">* ALF 해결 건수 ÷ ALF 관여 상담 수</td></tr>
+            <tr><td class="brand" style="padding:7px 6px;white-space:nowrap">슬룸</td><td class="l" style="padding:7px 6px;white-space:nowrap;line-height:1.35">ALF 처리 비율<br><span style="font-size:10.5px">(전체 상담 대비)</span></td><td style="padding:7px 6px;white-space:nowrap"><b>74.71%</b></td><td style="color:#c0392b;font-weight:700;padding:7px 6px;white-space:nowrap">▼ 0.14%p</td><td style="padding:7px 6px;white-space:nowrap">71%</td><td style="padding:7px 6px;white-space:nowrap"><span class="badge b-ok">달성</span></td><td class="note" style="padding:7px 6px;min-width:120px"></td></tr>
+            <tr><td class="brand" style="padding:7px 6px;white-space:nowrap">슬룸</td><td class="l" style="padding:7px 6px;white-space:nowrap;line-height:1.35">CES<br><span style="font-size:10.5px">(고객 노력 점수)</span></td><td style="padding:7px 6px;white-space:nowrap"><b>3.67</b></td><td style="color:#c0392b;font-weight:700;padding:7px 6px;white-space:nowrap">▼ 0.16</td><td style="padding:7px 6px;white-space:nowrap">3.6점</td><td style="padding:7px 6px;white-space:nowrap"><span class="badge b-ok">달성</span></td><td class="note" style="padding:7px 6px;min-width:120px"></td></tr>
+            <tr><td class="brand" style="padding:7px 6px;white-space:nowrap">전 브랜드</td><td class="l" style="padding:7px 6px;white-space:nowrap;line-height:1.35">CSAT<br><span style="font-size:10.5px">(상담 만족도)</span></td><td style="padding:7px 6px;white-space:nowrap"><b>4.14</b></td><td style="color:#c0392b;font-weight:700;padding:7px 6px;white-space:nowrap">▼ 0.15</td><td style="padding:7px 6px;white-space:nowrap">4.0점</td><td style="padding:7px 6px;white-space:nowrap"><span class="badge b-ok">달성</span></td><td class="note" style="padding:7px 6px;min-width:120px"></td></tr>
+            <tr><td class="brand" style="padding:7px 6px;white-space:nowrap">전 브랜드</td><td class="l" style="padding:7px 6px;white-space:nowrap;line-height:1.35">평균 첫 응답 시간<br><span style="font-size:10.5px">(FRT)</span></td><td style="padding:7px 6px;white-space:nowrap"><b>5분 2초</b></td><td style="color:#2563eb;font-weight:700;padding:7px 6px;white-space:nowrap">▼ 1분 31초</td><td style="padding:7px 6px;white-space:nowrap">10분</td><td style="padding:7px 6px;white-space:nowrap"><span class="badge b-ok">달성</span></td><td class="note" style="padding:7px 6px;min-width:120px"></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div style="flex:1 1 300px;min-width:0">
+      <div class="tbl-cap" style="margin-top:0">[HK] 셀올로지 HK 운영 지표</div>
+      <div class="tbl-wrap">
+        <table class="t" style="min-width:0">
+          <thead><tr><th style="background:#0f766e;padding:8px 6px">지표명</th><th style="background:#0f766e;padding:8px 6px">수치</th><th style="background:#0f766e;padding:8px 6px">전주 대비</th><th style="background:#0f766e;padding:8px 6px">목표치</th><th style="background:#0f766e;padding:8px 6px">상태</th><th style="background:#0f766e;padding:8px 6px">비고·코멘트</th></tr></thead>
+          <tbody>
+            <tr><td class="l" style="padding:7px 6px;white-space:nowrap;line-height:1.35">전체 총 CS건수</td><td style="padding:7px 6px;white-space:nowrap"><b>211</b></td><td style="color:#c0392b;font-weight:700;padding:7px 6px;white-space:nowrap">▲ 66</td><td style="padding:7px 6px;white-space:nowrap">-</td><td style="padding:7px 6px;white-space:nowrap">-</td><td class="note" style="padding:7px 6px;min-width:110px">① CS메일 + ②·③ 채널톡(샵 메시지·오더메시지) (※ ALF 단독 해결 건 미포함)</td></tr>
+            <tr><td class="l" style="padding:7px 6px;white-space:nowrap;line-height:1.35">채널톡 처리 건수<br><span style="font-size:10.5px">(CS메일 제외)</span></td><td style="padding:7px 6px;white-space:nowrap"><b>193</b></td><td style="color:#c0392b;font-weight:700;padding:7px 6px;white-space:nowrap">▲ 60</td><td style="padding:7px 6px;white-space:nowrap">-</td><td style="padding:7px 6px;white-space:nowrap">-</td><td class="note" style="padding:7px 6px;min-width:110px">② 샵 메시지 + ③ 오더메시지 채널톡 유입 건 (※ ALF 단독 해결 건 미포함)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="margin-top:12px;padding:2px 0 2px 12px;border-left:3px solid var(--teal)">
+        <div class="cmt">
+          <h5 style="margin-top:0;color:#0f766e">💡 셀올로지 HK 문의 채널 구분 (전 채널 채널톡 연동)</h5>
+          <ul>
+            <li>① CS메일: 채널톡에서 확인 후 회신 · ALF 미적용 (11/17 화 부터) → ALF 지표 산출에서 제외</li>
+            <li>② 샵라인 샵 메시지: 채널톡 연동 · ALF 적용 (11/24 화 부터)</li>
+            <li>③ 샵라인 오더메시지: '채널톡으로 문의' 일괄 답변 + 자사몰 주문·알림 메일 채널톡 링크로 채널톡 유입 (별도 집계 없이 채널톡 처리 건수에 포함)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 02-1 상세 운영 지표 -->
+  <div class="tbl-cap" style="margin-top:30px;font-size:14px;font-weight:800">02-1. 상세 운영 지표</div>
+  <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start">
+    <div style="flex:1.9 1 480px;min-width:0">
+      <div class="tbl-cap" style="margin-top:0"><span class="ic">📊</span> 상위 5개 브랜드 별 상담 태그 TOP5 (I/B)</div>
+      <div class="tbl-wrap">
+        <table class="t" style="min-width:0">
+          <thead><tr><th>브랜드</th><th>상담태그</th><th>총 건수</th><th>전체 I/B 중 비율</th></tr></thead>
+          <tbody>
+            <tr><td class="brand" style="white-space:nowrap" rowspan="5">슬룸</td><td class="l" style="white-space:nowrap">불량/불량확정</td><td>149</td><td>32.90%</td></tr>
+            <tr><td class="l" style="white-space:nowrap">불량/불량문의</td><td>75</td><td>16.60%</td></tr>
+            <tr><td class="l" style="white-space:nowrap">반품/회수재신청</td><td>32</td><td>7.10%</td></tr>
+            <tr><td class="l" style="white-space:nowrap">반품/반품신청</td><td>24</td><td>5.30%</td></tr>
+            <tr><td class="l" style="white-space:nowrap">유상AS/유상AS신청</td><td>18</td><td>4.00%</td></tr>
+            <tr><td class="brand" style="white-space:nowrap" rowspan="5">얼라인랩</td><td class="l" style="white-space:nowrap">불량/불량확정</td><td>36</td><td>50.70%</td></tr>
+            <tr><td class="l" style="white-space:nowrap">불량/불량문의</td><td>25</td><td>35.20%</td></tr>
+            <tr><td class="l" style="white-space:nowrap">기타/중복문의</td><td>2</td><td>2.80%</td></tr>
+            <tr><td class="l" style="white-space:nowrap">배송/오배송</td><td>2</td><td>2.80%</td></tr>
+            <tr><td class="l" style="white-space:nowrap">제품/기타문의</td><td>2</td><td>2.80%</td></tr>
+            <tr><td class="brand" style="white-space:nowrap" rowspan="5">빌바</td><td class="l" style="white-space:nowrap">불량/불량확정</td><td>10</td><td>27.00%</td></tr>
+            <tr><td class="l" style="white-space:nowrap">기타/중복문의</td><td>7</td><td>18.90%</td></tr>
+            <tr><td class="l" style="white-space:nowrap">불량/불량문의</td><td>4</td><td>10.80%</td></tr>
+            <tr><td class="l" style="white-space:nowrap">반품/반품현황확인</td><td>3</td><td>8.10%</td></tr>
+            <tr><td class="l" style="white-space:nowrap">교환/교환현황확인</td><td>3</td><td>8.10%</td></tr>
+            <tr><td class="brand" style="white-space:nowrap" rowspan="4">셀올로지(국내)</td><td class="l" style="white-space:nowrap">제품/기타문의</td><td>3</td><td>33.30%</td></tr>
+            <tr><td class="l" style="white-space:nowrap">반품/반품신청</td><td>1</td><td>11.10%</td></tr>
+            <tr><td class="l" style="white-space:nowrap">주문/주문내역확인</td><td>1</td><td>11.10%</td></tr>
+            <tr><td class="l" style="white-space:nowrap">반품/반품배송비문의</td><td>1</td><td>11.10%</td></tr>
+            <tr><td class="brand" style="white-space:nowrap" rowspan="4">12 o'clock</td><td class="l" style="white-space:nowrap">불량/불량확정</td><td>3</td><td>33.30%</td></tr>
+            <tr><td class="l" style="white-space:nowrap">불량/불량문의</td><td>2</td><td>22.20%</td></tr>
+            <tr><td class="l" style="white-space:nowrap">기타/기타</td><td>1</td><td>11.10%</td></tr>
+            <tr><td class="l" style="white-space:nowrap">2차지연</td><td>1</td><td>11.10%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div style="flex:1 1 300px;min-width:0">
+      <div class="tbl-cap" style="margin-top:0"><span class="ic">📊</span> 전 브랜드 평균 첫 응답 시간 (FRT) <span style="font-weight:500;color:var(--muted);font-size:11px">* FRT (First Response Time) : 평균 첫 응답시간</span></div>
+      <div class="tbl-wrap">
+        <table class="t" style="min-width:0;font-size:10.5px">
+          <thead><tr><th style="padding:6px 4px;white-space:normal">브랜드</th><th style="padding:6px 4px;white-space:normal">12/7<br>월</th><th style="padding:6px 4px;white-space:normal">12/8<br>화</th><th style="padding:6px 4px;white-space:normal">12/9<br>수</th><th style="padding:6px 4px;white-space:normal">12/10<br>목</th><th style="padding:6px 4px;white-space:normal">12/11<br>금</th><th style="padding:6px 4px;white-space:normal">평균 FRT</th></tr></thead>
+          <tbody>
+            <tr><td class="brand" style="padding:6px 4px;">슬룸</td><td style="padding:6px 4px;">0:02:48</td><td style="padding:6px 4px;">0:02:28</td><td style="padding:6px 4px;">0:02:38</td><td style="padding:6px 4px;">0:02:12</td><td style="padding:6px 4px;">0:01:22</td><td style="padding:6px 4px;"><b>0:02:18</b></td></tr>
+            <tr><td class="brand" style="padding:6px 4px;">빌바</td><td style="padding:6px 4px;">0:01:02</td><td style="padding:6px 4px;">0:02:21</td><td style="padding:6px 4px;">0:01:22</td><td style="padding:6px 4px;">0:01:54</td><td style="padding:6px 4px;">0:05:43</td><td style="padding:6px 4px;"><b>0:02:28</b></td></tr>
+            <tr><td class="brand" style="padding:6px 4px;">얼라인랩</td><td style="padding:6px 4px;">0:01:02</td><td style="padding:6px 4px;">0:03:09</td><td style="padding:6px 4px;">0:04:09</td><td style="padding:6px 4px;">0:03:13</td><td style="padding:6px 4px;">0:01:40</td><td style="padding:6px 4px;"><b>0:02:39</b></td></tr>
+            <tr><td class="brand" style="padding:6px 4px;">심플리케어</td><td style="padding:6px 4px;color:#c0392b;font-weight:700">0:14:24</td><td style="padding:6px 4px;">-</td><td style="padding:6px 4px;">-</td><td style="padding:6px 4px;">-</td><td style="padding:6px 4px;">-</td><td style="padding:6px 4px;color:#c0392b;font-weight:700">0:14:24</td></tr>
+            <tr><td class="brand" style="padding:6px 4px;">셀올로지</td><td style="padding:6px 4px;">0:03:39</td><td style="padding:6px 4px;">0:02:50</td><td style="padding:6px 4px;">0:02:26</td><td style="padding:6px 4px;">-</td><td style="padding:6px 4px;">0:05:00</td><td style="padding:6px 4px;"><b>0:03:29</b></td></tr>
+            <tr><td class="brand" style="padding:6px 4px;">코코다움</td><td style="padding:6px 4px;">-</td><td style="padding:6px 4px;">-</td><td style="padding:6px 4px;">0:00:25</td><td style="padding:6px 4px;">-</td><td style="padding:6px 4px;">-</td><td style="padding:6px 4px;"><b>0:00:25</b></td></tr>
+            <tr><td class="brand" style="padding:6px 4px;">12 o'clock</td><td style="padding:6px 4px;">0:05:06</td><td style="padding:6px 4px;">0:00:45</td><td style="padding:6px 4px;">0:05:05</td><td style="padding:6px 4px;">-</td><td style="padding:6px 4px;">0:01:33</td><td style="padding:6px 4px;"><b>0:03:07</b></td></tr>
+            <tr><td class="brand" style="padding:6px 4px;">닥터맨즈</td><td style="padding:6px 4px;">-</td><td style="padding:6px 4px;">-</td><td style="padding:6px 4px;">-</td><td style="padding:6px 4px;color:#c0392b;font-weight:700">0:42:26</td><td style="padding:6px 4px;">-</td><td style="padding:6px 4px;color:#c0392b;font-weight:700">0:42:26</td></tr>
+            <tr><td class="brand" style="padding:6px 4px;">닥터아망</td><td style="padding:6px 4px;">-</td><td style="padding:6px 4px;">-</td><td style="padding:6px 4px;">-</td><td style="padding:6px 4px;">-</td><td style="padding:6px 4px;">-</td><td style="padding:6px 4px;"><b>-</b></td></tr>
+            <tr><td class="brand" style="padding:6px 4px;">와이브닝</td><td style="padding:6px 4px;">-</td><td style="padding:6px 4px;">-</td><td style="padding:6px 4px;">-</td><td style="padding:6px 4px;">-</td><td style="padding:6px 4px;">-</td><td style="padding:6px 4px;"><b>-</b></td></tr>
+            <tr><td class="brand" style="padding:6px 4px;">마넬</td><td style="padding:6px 4px;">-</td><td style="padding:6px 4px;">-</td><td style="padding:6px 4px;">-</td><td style="padding:6px 4px;">-</td><td style="padding:6px 4px;">-</td><td style="padding:6px 4px;"><b>-</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="tbl-cap" style="margin-top:18px"><span class="ic">📊</span> 슬룸 콜백 유형별 요청 현황 (Daily)</div>
+      <div class="tbl-wrap">
+        <table class="t" style="min-width:0;font-size:10.5px">
+          <thead><tr><th style="padding:6px 4px;white-space:normal">콜백티켓 유형</th><th style="padding:6px 4px;white-space:normal">12/7<br>월</th><th style="padding:6px 4px;white-space:normal">12/8<br>화</th><th style="padding:6px 4px;white-space:normal">12/9<br>수</th><th style="padding:6px 4px;white-space:normal">12/10<br>목</th><th style="padding:6px 4px;white-space:normal">12/11<br>금</th></tr></thead>
+          <tbody>
+            <tr><td class="l" style="padding:6px 4px;">전화구매</td><td style="padding:6px 4px;">5</td><td style="padding:6px 4px;">0</td><td style="padding:6px 4px;">1</td><td style="padding:6px 4px;">1</td><td style="padding:6px 4px;">1</td></tr>
+            <tr><td class="l" style="padding:6px 4px;">주문취소</td><td style="padding:6px 4px;">0</td><td style="padding:6px 4px;">0</td><td style="padding:6px 4px;">0</td><td style="padding:6px 4px;">0</td><td style="padding:6px 4px;">0</td></tr>
+            <tr><td class="l" style="padding:6px 4px;">반품·교환 철회 요청</td><td style="padding:6px 4px;">0</td><td style="padding:6px 4px;">0</td><td style="padding:6px 4px;">0</td><td style="padding:6px 4px;">0</td><td style="padding:6px 4px;">0</td></tr>
+            <tr><td class="l" style="padding:6px 4px;">교환제품_배송일정</td><td style="padding:6px 4px;">0</td><td style="padding:6px 4px;">0</td><td style="padding:6px 4px;">0</td><td style="padding:6px 4px;">0</td><td style="padding:6px 4px;">0</td></tr>
+            <tr><td class="l" style="padding:6px 4px;">반품 환불 일정</td><td style="padding:6px 4px;">0</td><td style="padding:6px 4px;">0</td><td style="padding:6px 4px;">0</td><td style="padding:6px 4px;">0</td><td style="padding:6px 4px;">0</td></tr>
+            <tr><td class="l" style="padding:6px 4px;">오배송-미배송 (배송오류)</td><td style="padding:6px 4px;">0</td><td style="padding:6px 4px;">0</td><td style="padding:6px 4px;">0</td><td style="padding:6px 4px;">0</td><td style="padding:6px 4px;">0</td></tr>
+            <tr><td class="l" style="padding:6px 4px;">재회수 요청</td><td style="padding:6px 4px;">0</td><td style="padding:6px 4px;">0</td><td style="padding:6px 4px;">0</td><td style="padding:6px 4px;">0</td><td style="padding:6px 4px;">0</td></tr>
+            <tr><td class="l" style="padding:6px 4px;">취소 후 배송-회수 요청</td><td style="padding:6px 4px;">0</td><td style="padding:6px 4px;">0</td><td style="padding:6px 4px;">0</td><td style="padding:6px 4px;">0</td><td style="padding:6px 4px;">0</td></tr>
+            <tr style="font-weight:700;background:#f4f8ff"><td class="l" style="padding:6px 4px;">총 합</td><td style="padding:6px 4px;">5</td><td style="padding:6px 4px;">0</td><td style="padding:6px 4px;">1</td><td style="padding:6px 4px;">1</td><td style="padding:6px 4px;">1</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="tbl-cap"><span class="ic">📊</span> 12월 3wk 담당자별 실적 현황 <span style="font-weight:500;color:var(--muted);font-size:11px">(* CPD = 합산 ÷ 실근무일 / CPH = 합산 ÷ 실근무시간(총근무−타업무)<br>* 소현진: 실시간 채팅(슬룸·얼라인랩) 기준 실적. 이번 주는 12/7 2.5h, 12/8~12/11 각 1.5h, 주 8.5h 기준(상담 종료 기준). 외부몰 처리 건수는 별도 집계)</span></div>
+  <div class="tbl-wrap">
+    <table class="t">
+      <thead><tr><th>담당자</th><th>근속기간</th><th style="min-width:220px">담당 브랜드</th><th>평균 CPD</th><th>평균 CPH</th><th colspan="2" style="min-width:260px">타업무 시간 사용 상세</th></tr></thead>
+      <tbody>
+        <tr><td class="brand">조건</td><td>18M 27D</td><td class="note">슬룸, 셀올로지(국내), 셀올로지(홍콩), 닥터맨즈, 닥터아망, 와이브닝, 마넬</td><td>39.6</td><td>7.2</td><td>-</td><td class="note">-</td></tr>
+        <tr><td class="brand">전승리</td><td>16M 25D</td><td class="note">슬룸, 셀올로지(국내), 셀올로지(홍콩), 닥터맨즈, 닥터아망, 와이브닝, 마넬</td><td>42.8</td><td>7.8</td><td>-</td><td class="note">-</td></tr>
+        <tr><td class="brand">박가영</td><td>15M 7D</td><td class="note">슬룸, 얼라인랩, 빌바, 코코다움, 심플리케어, 마하나</td><td>25.0</td><td>5.1</td><td>-</td><td class="note">-</td></tr>
+        <tr><td class="brand">허윤선</td><td>9M 23D</td><td class="note">슬룸, 얼라인랩, 빌바, 코코다움, 심플리케어, 마하나</td><td>28.2</td><td>5.1</td><td>-</td><td class="note">-</td></tr>
+        <tr><td class="brand">박혜정</td><td>8M 3D</td><td class="note">슬룸, 얼라인랩, 빌바, 코코다움, 심플리케어, 마하나</td><td>23.8</td><td>4.3</td><td>-</td><td class="note">-</td></tr>
+        <tr><td class="brand">소현진</td><td>2M 4D</td><td class="note">슬룸, 얼라인랩, 외부채널</td><td>12.6</td><td>7.4</td><td>-</td><td class="note">-</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 지표 코멘트 -->
+  <div class="card" style="margin-top:22px">
+    <div class="pill-h"><span class="dot"></span>📍 지표 Comment</div>
+    <div class="cmt">
+      <h4>[1] 지표 상세 코멘트</h4>
+      <p class="subttl">※ 이번 주 목표 지표 5개 중 4개(ALF 처리 비율, CSAT, CES, FRT) 달성, ALF 해결률은 89.12%로 3주 연속 목표(90%)에 소폭 미달함.</p>
+
+      <h5>① 채널톡 ALF 해결률·처리 비율</h5>
+      <ul>
+        <li>ALF 해결률은 89.12%로 전주 대비 0.64%p 상승했으나 목표(90%)에는 소폭 미달함. 처리 비율은 74.71%로 목표(71%)를 달성함.</li>
+        <li>상승은 지난주 해결률을 낮췄던 채널톡 자체 오류 (ALF 태스크 연동 오류, 20건 → 0건)와 100% 환불 이벤트 문의(42건 → 14건) 감소 영향임.</li>
+        <li>목표 미달성 사유는 반품·교환 상담 증가(227건 → 328건, +44%) 영향으로 확인됨.
+          <br>a. 회수 재신청 14건 → 31건으로 급증
+          <br>&nbsp;&nbsp;· CJ대한통운 계약 종료 시점 접수 건 미수거
+          <br>&nbsp;&nbsp;· 로젠 2차 회수 불가 영향으로, 로젠 단일 수거가 정착되면 감소될 전망
+          <br>b. 반품 가능 여부 확인 3건 → 12건 : [담판 정선생] 100% 환불 불가, 사용 후 불만족 반품 문의로 본 프로모션 판매량에 따라 더 늘 수 있음
+          <br>👉 차주 예상치는 89.6%(88.9~90.1%)로, 회수 재신청 감소 추이를 주차별로 추적하고 반품 가능 여부 확인이 계속 늘면 태스크 안내를 보강할 예정.
+          <br>(※ 반품 태스크 자체의 상담 연결률은 36.7% → 34.6%로 개선됨)</li>
+      </ul>
+
+      <h5>② 전 브랜드 CSAT (상담 만족도) · 슬룸 CES (고객 노력 점수)</h5>
+      <ul>
+        <li>전 브랜드 CSAT는 4.14점(전주 대비 0.15 감소), 슬룸 CES는 3.67점(0.16 감소)으로 둘 다 하락했으나 목표(4.0점·3.6점)는 달성함.</li>
+        <li>두 지표 모두 회수·환불 지연이 저점(1~2점)의 주요 사유임.
+          <br>- CSAT : 슬룸 1~2점 응답 15건 중 5건(33%)
+          <br>- CES : 1~2점 응답 23건 중 9건(39%)으로 1위</li>
+        <li>회수·환불 지연은 CJ대한통운 종료 전환 영향(로젠 재접수로 해결)과 로젠 반송장 미발번·미회수 건으로, 반송장이 발번되지 않아 회수 상태 확인과 환불 처리가 멈춘 구조임.
+          <br>👉 12/16 4자(CX·SCM·로젠택배·난소프트) 미팅에서 임시 조치와 CX 임시 운영 기준(안)을 논의했으며, 로젠 측 가능 여부를 확인 중임 (03 Issues #2).
+          <br>👉 반송장 발번·연동이 정상화되면 장기 미회수·환불 대기 건 팔로업을 재개할 예정.</li>
+      </ul>
+
+      <h5>③ 전 브랜드 평균 첫 응답 시간 (FRT)</h5>
+      <ul>
+        <li>전 브랜드 FRT는 5분 2초로 목표(10분 이내)를 달성했으며, 전주 대비 1분 31초 감소함.</li>
+        <li>문의량이 적은 닥터맨즈에서 12/10 첫 응답 지연 1건이 발생함.
+          <br>👉 셀올로지 홍콩 문의 처리와 시간이 겹쳐 지연됨(42분 26초).</li>
+      </ul>
+
+      <h5>④ 셀올로지 HK</h5>
+      <ul>
+        <li>총 문의 211건(CS메일 18건 · 채널톡 193건)으로 전주 145건 대비 66건(+46%) 증가함.</li>
+        <li>주요 증가 요인
+          <br>- 배송 일정 : 12/4~12/5 주문 건의 발송 시점 문의와, 출고 직후 순펑(SF) 시스템 반영 전이라 송장 조회가 되지 않는다는 문의가 12/7~12/8에 집중됨.
+          <br>- 배송비 오표기 : 무료배송 기준 변경(400HKD → 500HKD) 후에도 미니 EMS 마사지기 상품명에 '무료배송' 표기가 남아, 배송비 부과 문의가 12/8~12/10에 인입됨.
+          <br>- 기기 불량 : 리프핏아이·미니 EMS 마사지기 작동 불량(충전·전원·EMS 출력) 문의가 증가함.</li>
+        <li>지난주 이슈였던 샴푸 라벨 오부착·파우치 누락 문의는 정정 안내 후 대부분 해소됨.</li>
+        <li>ALF 처리 비율은 22.39%로 전주(29.11%) 대비 6.72%p 하락함.
+          <br>👉 배송비·불량 등 상담사 연결 문의 증가로, 홍콩 문의 증가 그대로 B그룹 처리 부담으로 이어짐. 배송비 표기 정정은 그로스1팀에 확인 요청 완료.</li>
+      </ul>
+
+      <h4>[2] 담당자별 실적 상세 코멘트</h4>
+
+      <h5>① B그룹 (조건·전승리) | 홍콩·해외 CS</h5>
+      <ul>
+        <li>전승리는 CPD 37.4 → 42.8건·CPH 6.8 → 7.8건, 조건은 CPD 40.2 → 39.6건·CPH 8.3 → 7.2건으로 두 명 모두 팀 평균을 크게 상회함.</li>
+        <li>홍콩 문의가 145건 → 211건으로 늘어난 가운데 국내 슬룸 상담도 함께 처리하며 팀 처리량을 견인함.</li>
+      </ul>
+
+      <h5>② A그룹 (박가영·허윤선·박혜정) | 국내 CS</h5>
+      <ul>
+        <li>허윤선은 CPD 35.3 → 28.2건·CPH 6.4 → 5.1건, 박가영은 CPD 29.0 → 25.0건·CPH 6.6 → 5.1건, 박혜정은 CPD 22.5 → 23.8건·CPH 4.2 → 4.3건임.
+          <br>👉 비실시간 CS와 슬룸 등 국내 기본 운영을 안정적으로 유지하여, B그룹이 홍콩 물량 및 타업무 증가에 집중 대응할 수 있는 기반을 마련함.</li>
+      </ul>
+
+      <h5>③ 신규 인력 (소현진) | 외부채널 전담 + 실시간 채팅 지원</h5>
+      <ul>
+        <li>국내 외부채널 업무를 전담하며, 이번 주(12/7~12/11) 외부채널 문의 434건을 처리함 (전주 329건).</li>
+        <li>외부채널 일평균 약 87건
+          <br>: 카카오톡 스토어/선물하기 319건 · 쿠팡 81건 · 네이버 스마트스토어 26건 등
+          <br>👉 카카오톡 스토어/선물하기 중 이모티콘가전(망그러진곰) 문의가 135건으로 가장 많음.</li>
+        <li>슬룸·얼라인랩 오전 실시간 채팅 병행 (월 2.5h·화~금 1.5h, 상담 종료 기준)
+          <br>: 실시간 채팅 기준 CPD 12.6건·CPH 7.4건으로 팀 평균(6.0건)보다 높음.</li>
+      </ul>
+
+      <h5>④ 주말 CS 운영 현황</h5>
+      <ul>
+        <li>12/5(토)~12/6(일) 주말 CS는 진행하지 않음.</li>
+        <li>주말 문의가 몰린 12/7(월) 처리량은 539건으로 전주 월요일(500건) 대비 8% 증가했으나, 가용 인원 전원(5.8명)이 투입되어 무리 없이 소화함.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- 03 Issues -->
+<div class="sec" id="s03">
+  <div class="sec-h"><div class="sec-no">03</div><div class="sec-t">Issues · Escalation</div></div>
+  <div class="done-item">
+    <div class="done-top">
+      <div class="done-idx">1</div>
+      <div class="done-ttl">[슬룸] 목마사지베개V2 사용 후 벽지 이염 관련 보상 요청의 건 (후속)</div>
+      <div class="done-meta"><span>👤 박근영</span></div>
+      <span class="badge b-no">영향도 상</span>
+      <span class="st st-ing">🟣 진행중</span>
+    </div>
+    <div class="done-body">
+      <div class="blk-t">■ 문제 요약</div>
+      <ul>
+        <li>※ 9/15 인입 · 10월 4주차 보고 · 10월 5주차 후속 보고 건</li>
+        <li>고객명 : 이윤재 / 판매처 : 쿠팡 / 제품 : 목마사지베개V2</li>
+        <li>제품 보관 후 벽지 이염을 주장하며 제품 환불 외 벽지 보수 비용 보상을 요청함. (제품 전액 환불 완료)</li>
+        <li>당시 협의한 처리 기준 : ① 시공 전 견적서 제출 → ② 시공 완료 후 영수증 제출 → ③ 영수증 기준 금액 지급</li>
+        <li>10월 5주차에 견적서와 이염 벽면 전체 사진 제출을 요청함.</li>
+      </ul>
+      <div class="blk-t">■ 후속 진행 (금주)</div>
+      <ul>
+        <li>견적서 요청 후 약 7주 만인 12/11, 부분도배 시공 견적서(VAT 포함 300,000원, 견적일자 12/9)를 첨부.
+          <br>(최초 인입 9/15 기준 약 3개월 경과)</li>
+        <li>고객은 집주인과 협의해 바로 시공하지 않고, 4월 이전 퇴거 시점에 시공하기로 함.</li>
+        <li>금주 내 재안내하기로 고객과 약속한 상태.</li>
+      </ul>
+      <div class="blk-t">■ [참고] 견적 적정성</div>
+      <ul>
+        <li>부분도배는 손상 부위가 작아도 벽 한 면 단위로 시공하며, 벽 한 면 기준 합지 약 25만 원 이상 · 실크 약 30만 원 이상이 일반 시세임.
+          <br>👉 접수 견적 30만 원은 시세 범위 내로 판단됨.
+          <br>(출처 : <a href="https://soomgo.com/blog/interior/%EB%B6%80%EB%B6%84%EB%8F%84%EB%B0%B0%EB%B9%84%EC%9A%A9-2/" target="_blank" rel="noopener">숨고 '부분도배 범위별 비용, 벽 한 면부터 원룸까지'</a> 2026.09.07)</li>
+      </ul>
+      <details style="margin:4px 0 12px">
+        <summary style="cursor:pointer;font-size:12.5px;font-weight:700;color:var(--blue,#2563eb)">📷 부분도배 시공 범위별 비용 보기</summary>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:10px">
+          <figure style="margin:0;flex:1;min-width:220px;max-width:min(620px,calc(100vw - 112px))">
+            <img src="reports/img/2026-12-w3-wallpaper-cost-1.png" alt="부분도배 시공 범위별 합지·실크 기준 비용" loading="lazy" style="width:100%;height:auto;border:1px solid var(--brd);border-radius:10px;display:block">
+            <figcaption style="font-size:11px;color:var(--muted);margin-top:5px">▲ 부분도배 시공 범위별 비용 (출처 : 숨고, 2026.09.07)</figcaption>
+          </figure>
+        </div>
+      </details>
+      <div class="blk-t">■ 컨펌 필요 사항</div>
+      <ul>
+        <li>기존 기준대로라면 실제 지급은 최대 4월까지 미뤄지며, 그동안 미결 건으로 장기 관리해야 함.</li>
+        <li>아래 중 진행 방식 컨펌 요청.
+          <br>① 지원금 범위 산정
+          <br>② 지원 시점 확정
+          <br>&nbsp;&nbsp;&nbsp;a. 견적서 금액(300,000원) 기준 선지급 후 종결
+          <br>&nbsp;&nbsp;&nbsp;b. 기존 기준 유지 (퇴거 시점 시공 완료 후 영수증 기준 지급)</li>
+      </ul>
+      <div class="blk-t">■ 운영 Risk</div>
+      <ul>
+        <li>②-b 유지 시 최대 4개월간 영수증 수령·지급 일정 후속 관리 필요.</li>
+        <li>응대 중 단어 선택 하나에도 민감하게 반응하는 고객으로, 안내 문구에 주의 필요하며 약속한 기한(금주) 내 지급 방식을 확정해 재안내 필요.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="done-item">
+    <div class="done-top">
+      <div class="done-idx">2</div>
+      <div class="done-ttl">[전브랜드] 로젠택배 회수 반송장 미연동에 따른 회수·환불 지연</div>
+      <div class="done-meta"><span>👤 박혜정</span></div>
+      <span class="badge b-no">영향도 상</span>
+      <span class="st st-ing">🟣 진행중</span>
+    </div>
+    <div class="done-body">
+      <div class="blk-t">■ 문제 요약</div>
+      <ul>
+        <li>11월 로젠택배 전환 후, EMP(난소프트)로 회수 지시해도 반송장이 생성되지 않거나 다른 반송장으로 회수되는 건이 발생함.</li>
+        <li>회수 지연("언제 회수해 가나요" 문의)과 입고 확인 지연(7~10일)으로 환불 지연 건 발생.
+          <br>👉 이번 주 ALF 해결률 목표 미달 및 CSAT·CES 저점의 주요 사유가 됨. (02 지표 코멘트 ①②)
+          <br>👉 상담 연결 건 증가, 회수 흐름 확인을 위한 로젠 측 소통·전산 확인·재회수 접수 등 불필요한 운영 리소스 증가.</li>
+      </ul>
+      <div class="blk-t">■ 원인 (12/16 4자 미팅 : CX·SCM·로젠택배·난소프트)</div>
+      <ul>
+        <li>로젠 시스템은 원송장 1건에 반송장 1건만 연결되고 자동 취소 기능이 없어, 회수 기사가 미방문 반송장을 처리하지 않으면 재회수 지시가 막힘.</li>
+        <li>로젠 CS가 직접 접수한 반품은 EMP에 연동되지 않아 추적이 안 됨.</li>
+        <li>회수 흐름이 후처리 시트에 반영되지 않아 회수 상태에 따른 후단 업무(교환·반품 처리, 장기 미처리 건 등) 효율화에도 제한이 있음.
+          <br>👉 1:N 연동, 자동 취소 등 구조 변경은 로젠 내부 장기 안건으로, 당장 해결은 어려움.</li>
+      </ul>
+      <div class="blk-t">■ 대응 방안</div>
+      <ul>
+        <li>※ 미팅에서 논의, 로젠 측 가능 여부 확인 중</li>
+        <li>3영업일 지난 미회수 건 : 로젠이 기존 반송장 취소 → CX팀이 EMP로 재회수 지시</li>
+        <li>반품 입고·미회수 리스트 daily 공유 → 후처리 시트와 연결해 환불 지연 단축</li>
+        <li>반품 조회 API 오픈 여부 회신 대기 → 가능 시 난소프트 개발 공수·비용을 SCM과 협의</li>
+      </ul>
+      <div class="blk-t">■ 운영 Risk</div>
+      <ul>
+        <li>근본 해결 전까지 건별 확인·재지시가 계속 필요해, 후처리 업무 부담이 이어질 것으로 예상됨.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- 04 VOC -->
+<div class="sec" id="s04">
+  <div class="sec-h"><div class="sec-no">04</div><div class="sec-t">주요 VOC · 고객 인사이트</div></div>
+  <div class="empty"><span class="ico">💬</span>이번 주 별도 VOC 없음</div>
+</div>
+
+<!-- 05 Done + Next Week -->
+<div class="sec" id="s05">
+  <div class="sec-h blue"><div class="sec-no">05</div><div class="sec-t">이번 주 완료 사항 (Done) · Next Week Action Items</div></div>
+  <div class="pill-h" style="margin-bottom:12px">✅ Done (이번 주 Action Items)</div>
+  <div class="done-item">
+    <div class="done-top"><div class="done-idx">1</div><div class="done-ttl">[전브랜드] SKU 응대 가이드 정비 및 웹페이지(Github) 이전</div><div class="done-meta"><span>👤 허윤선·박혜정</span><span>📅 12/16</span></div><span class="st st-done">🔵 완료</span></div>
+    <div class="done-body">
+      <div class="blk-t">■ 진행 배경</div>
+      <ul>
+        <li>전 브랜드 제품별 키포인트·FAQ 답변 템플릿·사용법을 CS 템플릿 시트에서 관리 중이었으나, 시트는 검색이 불편하고 이미지 첨부가 불가함.</li>
+        <li>타 부서도 제품 관련 궁금한 점을 상품팀·CX팀에 직접 문의하는 경우가 많았고, 대부분 시트 자료로 대체 가능한 내용이었음.</li>
+      </ul>
+      <div class="blk-t">■ 진행 내용</div>
+      <ul>
+        <li>시트 내 템플릿 정비(없는 Q&amp;A 제작·문구 다듬기) 후, 웹페이지(올릿 제품 가이드)로 이전함.</li>
+        <li>11개 브랜드 147개 SKU를 브랜드·라인별로 구성하고, SKU마다 제품 키포인트·사용법·유의사항·QnA를 한 페이지에서 확인·복사할 수 있도록 함.
+          <br>· 단종·단종 예정 표시, 전 브랜드 공통 FAQ·A/S 기준·100% 환불 이벤트 부록 포함</li>
+        <li>현재 초안 최종 점검 중이며, 점검 완료 후 팀 내·타 부서 배포 공지 예정.</li>
+      </ul>
+      <details style="margin:4px 0 12px">
+        <summary style="cursor:pointer;font-size:12.5px;font-weight:700;color:var(--blue,#2563eb)">📷 올릿 제품 가이드 제작 화면(초안) 보기</summary>
+        <div style="display:flex;flex-direction:column;gap:16px;margin-top:10px">
+          <figure style="margin:0;max-width:min(620px,calc(100vw - 112px))">
+            <img src="reports/img/2026-12-w3-sku-guide-1.png" alt="올릿 제품 가이드 - 브랜드 전체 보기·공통 FAQ" loading="lazy" style="width:100%;height:auto;border:1px solid var(--brd);border-radius:10px;display:block">
+            <figcaption style="font-size:11px;color:var(--muted);margin-top:5px">▲ 브랜드 전체 보기·공통 FAQ (슬룸)</figcaption>
+          </figure>
+          <figure style="margin:0;max-width:min(620px,calc(100vw - 112px))">
+            <img src="reports/img/2026-12-w3-sku-guide-2.png" alt="올릿 제품 가이드 - SKU 상세 페이지" loading="lazy" style="width:100%;height:auto;border:1px solid var(--brd);border-radius:10px;display:block">
+            <figcaption style="font-size:11px;color:var(--muted);margin-top:5px">▲ SKU 상세 페이지 (목 마사지 베개 V2 · 키포인트·사용법·유의사항·QnA)</figcaption>
+          </figure>
+        </div>
+      </details>
+      <div class="blk-t">■ 기대 효과</div>
+      <ul>
+        <li>CX팀 내부 관리 편의성 향상, 신규 입사자·타 부서의 제품 정보 검색 시간 단축 (지식관리시스템화).</li>
+        <li>시트에서 불가했던 이미지 첨부가 가능해져 사용법 안내 정확도 향상 기대 (예 : 허리편한케어V2 높이 조절).</li>
+      </ul>
+    </div>
+  </div>
+  <div class="pill-h" style="margin:22px 0 12px">📅 Next Week (다음 주 주요 업무 Plan 및 Action Items)</div>
+  <div class="done-item">
+    <div class="done-top"><div class="done-idx">1</div><div class="done-ttl">[전자제품] 제품 설명서 CX 고정 문안 정리 및 협업 부서 공유</div><div class="done-meta"><span>👤 박근영</span><span>📅 12/23</span></div><span class="st st-ing">🔴 진행중</span></div>
+    <div class="done-body">
+      <div class="blk-t">[진행 배경]</div>
+      <ul>
+        <li>빌바·얼라인랩 등 제품 패키지 설명서 내 2024년 기준 문안(CS 창구, 운영시간, 택배사 등)이 반영되어 있음.</li>
+        <li>신제품 출시 전 설명서 검토 시 동일 부분 수정 반복하고 있고, 재발주 시에는 현행 기준 정보가 업데이트되지 않는 문제 개선을 위함.</li>
+        <li>전 브랜드(슬룸 제외) 문안을 현 기준으로 통일 필요. (카카오 단독 SKU는 필요한 문안만 반영)</li>
+      </ul>
+      <div class="blk-t">[진행 내용]</div>
+      <ul>
+        <li>현재 기준으로 교환·반품·A/S·고객센터 고정 문안을 작성하고, 브랜드별 현행 설명서를 점검함.
+          <br>· 선행 수정 필요 : 빌바, 얼라인랩, 12 o'clock</li>
+        <li>CX팀 가이드 노션에 반영 후, #2_ask_cx 채널로 협업 부서에 공유 예정.</li>
+        <li>변동 사항 없이 재발주되는 SKU도 설명서 변경 가능 여부를 상품팀과 확인한 뒤, 해당 부분 전체 변경 요청 예정.</li>
+      </ul>
+      <div class="blk-t">[기대 효과]</div>
+      <ul>
+        <li>설명서 검토 시 교환·반품·A/S·고객센터 문안의 반복 수정 요청 감소.</li>
+        <li>올바른 정보 제공으로 고객 혼선 감소 및 신뢰도 제고.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- 06 Agenda -->
+<div class="sec" id="s06">
+  <div class="sec-h pur"><div class="sec-no">06</div><div class="sec-t">이번 주 아젠다 · 팀 운영 현황 보고</div></div>
+  <div class="agenda-row">
+    <div class="agenda-idx">1</div>
+    <div class="agenda-ttl">[보고] 소현진 수습 10주차 1on1 진행 예정 (12/18)</div>
+    <span class="prio">🔴 High</span>
+    <div class="agenda-meta">👤 박근영</div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <div class="cmt">
+      <p class="subttl">■ 일정</p>
+      <ul>
+        <li>12/18(금) 수습 10주차 1on1 진행 예정 (3개월 수습 종료 2027-01-12)</li>
+      </ul>
+      <p class="subttl">■ QA 평가 결과 (2026년 11월 · 3건)</p>
+      <ul>
+        <li>평균 91.3점으로, 기준 점수 87.5점(2분기 85점·3분기 90점 평균) 이상으로 평가 기준 통과함.
+          <br>· 11/16 슬룸 93점, 11/18 슬룸 93점, 11/24 얼라인랩 88점</li>
+        <li>고객 지표 개선에 맞춘 CS 프로세스 변동, 물류센터·택배사 변경 과도기에 온보딩이 이뤄졌음에도, 빠른 이해와 적응으로 업무에 알맞게 반영한 점이 확인됨.</li>
+        <li>감점 항목은 대기 양해 멘트 누락 등으로, 외부채널과 실시간 채팅을 함께 진행하는 상황을 감안할 수 있는 수준임.</li>
+      </ul>
+      <p class="subttl">■ 실적</p>
+      <ul>
+        <li>외부채널 전담 : 주간 처리 건수 251건(12월 1주차) → 329건(12월 2주차) → 434건(12월 3주차)으로 늘어난 가운데, 응대 멘트의 전문성과 처리 속도 모두 양호함.</li>
+        <li>슬룸·얼라인랩 오전 실시간 채팅 : CPH 6.1건(12월 1주차) → 7.4건(12월 3주차)으로 팀 평균(5.7건·6.0건) 이상 유지함.</li>
+      </ul>
+      <p class="subttl">■ 진행 방향</p>
+      <ul>
+        <li>위 QA 평가 결과와 실적을 바탕으로 1on1을 진행할 예정이며, 수습 평가는 무난하게 통과할 것으로 예상함.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="agenda-row" style="margin-top:22px">
+    <div class="agenda-idx">2</div>
+    <div class="agenda-ttl">[공유] 박혜정 파트장 내정 팀 공유 및 27년 1분기 운영 준비 (R&amp;R 재정비)</div>
+    <span class="prio" style="background:var(--amb-s);color:var(--amb)">🟡 Mid</span>
+    <div class="agenda-meta">👤 박근영</div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <div class="cmt">
+      <p class="subttl">■ 파트장 내정 공유</p>
+      <ul>
+        <li>박혜정 파트장 내정 건을 팀 전체에 우선 간략히 공유했으며, 팀원 모두 긍정적으로 받아들임.</li>
+        <li>4~5주에 걸쳐 기존 인원과 커피챗·1on1을 진행하고, 이를 바탕으로 개인 R&amp;R을 재정비해 27년 1분기 및 상반기 운영 방향을 구상할 계획.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+`;
 REPORT_HTML['2026-12-w2'] = `
 <div class="rep-head">
   <div class="kicker">CX팀 Weekly Report</div>
